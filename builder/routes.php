@@ -1,4 +1,5 @@
 <?php
+/** @var Router $router */
 $router->get('login', 'LoginController@index@2');
 $router->post('login', 'LoginController@login@2');
 $router->get('forgot', 'LoginController@indexForgot@2');

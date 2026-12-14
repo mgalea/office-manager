@@ -229,7 +229,7 @@ class TicketController extends Controller
 		$template = $this->ticketModel->getTemplate('newticket');
 		
 		$message = $template['message'];
-		$ticketurl = '<a href="'.URL_CLIENTS.DIR_ROUTE.'tickets'.'">Tickets</a>';
+		$ticketurl = '<a href="'.URL_CLIENTS.DIR_ROUTE.'ticket/edit&id='.(int)$data['id'].'">Open Case</a>';
 		$message = str_replace('{SUBJECT}', $data['subject'], $message);
 		$message = str_replace('{NAME}', $data['name'], $message);
 		$message = str_replace('{ID}', $data['id'], $message);
@@ -246,7 +246,7 @@ class TicketController extends Controller
 		$mailer->mail->Body = html_entity_decode($message);
 		$mailer->mail->AltBody = 'Hello Dear, <br />
 		Your support ticket. '.$data['subject'].' has been submitted. We try to reply to all tickets as soon as possible, usually within 24 hours.<br />
-		Manage your ticket - '.URL_CLIENTS.DIR_ROUTE.'tickets .<br />
+		Manage your ticket - '.URL_CLIENTS.DIR_ROUTE.'ticket/edit&id='.(int)$data['id'].' .<br />
 		Thank you,<br />
 		Administrator';
 		$mailer->sendMail();
@@ -258,7 +258,7 @@ class TicketController extends Controller
 		$template = $this->ticketModel->getTemplate($data['template']);
 		$ticket = $this->ticketModel->getTicketView($data);
 		$message = $template['message'];
-		$ticketurl = '<a href="'.URL_CLIENTS.DIR_ROUTE.'tickets'.'">Tickets</a>';
+		$ticketurl = '<a href="'.URL_CLIENTS.DIR_ROUTE.'ticket/edit&id='.(int)$ticket['id'].'">Open Case</a>';
 		$message = str_replace('{SUBJECT}', $ticket['subject'], $message);
 		$message = str_replace('{NAME}', $ticket['name'], $message);
 		$message = str_replace('{ID}', $ticket['id'], $message);
@@ -275,7 +275,7 @@ class TicketController extends Controller
 		$mailer->mail->Body = html_entity_decode($message);
 		$mailer->mail->AltBody = 'Hello Dear, <br />
 		Staff just reply of your ticket. '.$ticket['subject'].'<br />
-		Manage your ticket - '.URL_CLIENTS.DIR_ROUTE.'tickets .<br />
+		Manage your ticket - '.URL_CLIENTS.DIR_ROUTE.'ticket/edit&id='.(int)$ticket['id'].' .<br />
 		Thank you,<br />
 		Administrator';
 		$mailer->sendMail();
@@ -287,7 +287,7 @@ class TicketController extends Controller
 		$template = $this->ticketModel->getTemplate($data['template']);
 		$ticket = $this->ticketModel->getTicket($data['id']);
 		$message = $template['message'];
-		$ticketurl = '<a href="'.URL_CLIENTS.DIR_ROUTE.'tickets'.'">Tickets</a>';
+		$ticketurl = '<a href="'.URL_CLIENTS.DIR_ROUTE.'ticket/edit&id='.(int)$ticket['id'].'">Open Case</a>';
 		$message = str_replace('{SUBJECT}', $ticket['subject'], $message);
 		$message = str_replace('{ID}', $ticket['id'], $message);
 		$message = str_replace('{TICKETURL}', $ticketurl, $message);

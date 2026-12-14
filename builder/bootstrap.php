@@ -91,4 +91,5 @@ if (!$common->isLoggedIn() && Request::uri() != 'login' &&  Request::uri() != 'f
 	exit();
 }
 
+require_once __DIR__ . '/engine/Router.php';
 Router::load(DIR_BUILDER. 'routes.php')->route(Request::uri(), Request::method());
